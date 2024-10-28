@@ -33,90 +33,90 @@ Use this lesson companion to help you retain and synthesize the information that
 ## Linux Overview
 
 1. What is Linux primarily based on?
-1. Which license governs Linux and allows users to modify and share the code?
-1. Who is credited with creating Linux and when was it created?
-1. Name some of the products that use Linux-based operating systems.
-1. What are the two main interfaces in Linux?
-1. Describe the command-line interface (CLI) in Linux.
-1. Explain the purpose of the graphical user interface (GUI) in Linux.
-1. Is a graphical user interface available in all Linux distributions?
-1. What are the different versions of Linux called?
-1. What do distributions combine to create unique Linux systems?
-1. Are most Linux distributions available for free?
-1. What is the kernel's role in the Linux operating system?
-1. What are the primary responsibilities of the Linux kernel?
-1. How does the kernel facilitate communication between the operating system and hardware?
-1. What are some of the tasks that the kernel is responsible for with regard to system management?
+2. Which license governs Linux and allows users to modify and share the code?
+3. Who is credited with creating Linux and when was it created?
+4. Name some of the products that use Linux-based operating systems.
+5. What are the two main interfaces in Linux?
+6. Describe the command-line interface (CLI) in Linux.
+7. Explain the purpose of the graphical user interface (GUI) in Linux.
+8. Is a graphical user interface available in all Linux distributions?
+9. What are the different versions of Linux called?
+10. What do distributions combine to create unique Linux systems?
+11. Are most Linux distributions available for free?
+12. What is the kernel's role in the Linux operating system?
+13. What are the primary responsibilities of the Linux kernel?
+14. How does the kernel facilitate communication between the operating system and hardware?
+15. What are some of the tasks that the kernel is responsible for with regard to system management?
 
 ## Linux Distributions
 
 1. What does open source refer to in the context of software development?
-1. How does the open-source philosophy contribute to the development of Linux distributions?
-1. Can modified code under the GNU license be used privately and how does it benefit the community?
-1. What is the common core shared by all Linux distributions?
-1. What are some of the variations that can exist among different Linux distributions?
-1. Name some components that can differ among Linux distributions.
-1. Describe the Debian distribution's significance and usage scenarios.
-1. How is Ubuntu related to Debian and what is one of its main goals?
-1. Who primarily uses RHEL (Red Hat Enterprise Linux) and what is its focus?
-1. What is CentOS and how does it relate to RHEL?
-1. What is the purpose of Kali Linux?
-1. What distinguishes Fedora from other distributions and who is its target audience?
-1. How does its high degree of customization contribute to Linux's reputation?
-1. Apart from graphical environments and file explorers, which other aspects of the Linux system can users modify?
-1. How does Linux's flexibility benefit businesses and individuals who use the operating system?
+2. How does the open-source philosophy contribute to the development of Linux distributions?
+3. Can modified code under the GNU license be used privately and how does it benefit the community?
+4. What is the common core shared by all Linux distributions?
+5. What are some of the variations that can exist among different Linux distributions?
+6. Name some components that can differ among Linux distributions.
+7. Describe the Debian distribution's significance and usage scenarios.
+8. How is Ubuntu related to Debian and what is one of its main goals?
+9. Who primarily uses RHEL (Red Hat Enterprise Linux) and what is its focus?
+10. What is CentOS and how does it relate to RHEL?
+11. What is the purpose of Kali Linux?
+12. What distinguishes Fedora from other distributions and who is its target audience?
+13. How does its high degree of customization contribute to Linux's reputation?
+14. Apart from graphical environments and file explorers, which other aspects of the Linux system can users modify?
+15. How does Linux's flexibility benefit businesses and individuals who use the operating system?
 
 ## File System Structure
 
 1. How would you describe the file system structure in Linux systems?
-1. What is the purpose of the root folder in Linux's hierarchical file structure?
-1. Which folder contains the main directories used by the system and what is it called?
-1. Why is it noteworthy that folders in various distributions can possess distinct names yet serve identical functions?
-1. What is the starting point of the file system in Linux and how is it represented?
-1. Provide examples of directories and their dedicated purposes in Linux.
-1. What are the functions of the "/boot," "/var," "/srv," "/proc," and "/sys" directories in Linux?
-1. Are all characters valid for use in file and directory names? Which character should be avoided?
-1. Does the case sensitivity of letters matter when naming files and directories in Linux?
-1. Provide an example to illustrate the case sensitivity of file and directory names.
+2. What is the purpose of the root folder in Linux's hierarchical file structure?
+3. Which folder contains the main directories used by the system and what is it called?
+4. Why is it noteworthy that folders in various distributions can possess distinct names yet serve identical functions?
+5. What is the starting point of the file system in Linux and how is it represented?
+6. Provide examples of directories and their dedicated purposes in Linux.
+7. What are the functions of the "/boot," "/var," "/srv," "/proc," and "/sys" directories in Linux?
+8. Are all characters valid for use in file and directory names? Which character should be avoided?
+9. Does the case sensitivity of letters matter when naming files and directories in Linux?
+10. Provide an example to illustrate the case sensitivity of file and directory names.
 
 ## Command Structure and Shell Types
 
 1. How are commands used in Linux systems and what do they represent?
-1. Which character types can be found in Linux commands?
-1. How can commands help automate processes within the operating system?
-1. Why is the CLI still important for system configuration, even with graphical interfaces available?
-1. How is the terminal different from the command prompt or PowerShell in Windows?
-1. What is a Linux shell and what is its purpose?
-1. Name two common types of shells in Linux and briefly describe each.
-1. How does the bash shell differ from the sh shell?
-1. Explain the structure of commands using the given syntax: Command [options] [arguments].
-1. Provide examples of tasks that commands can accomplish in Linux.
-1. How are options represented in Linux commands and what are they prefixed with?
-1. What role do arguments play in Linux commands and what do they provide to a command?
-1. Describe the purpose of the "ping" command.
-1. What does the "-c 5" option signify in the "ping -c 5 8.8.8.8" command?
-1. What is the significance of the "8.8.8.8" argument in the same command?
-1. How would you summarize the overall function of the command "ping -c 5 8.8.8.8"?
+2. Which character types can be found in Linux commands?
+3. How can commands help automate processes within the operating system?
+4. Why is the CLI still important for system configuration, even with graphical interfaces available?
+5. How is the terminal different from the command prompt or PowerShell in Windows?
+6. What is a Linux shell and what is its purpose?
+7. Name two common types of shells in Linux and briefly describe each.
+8. How does the bash shell differ from the sh shell?
+9. Explain the structure of commands using the given syntax: Command [options] [arguments].
+10. Provide examples of tasks that commands can accomplish in Linux.
+11. How are options represented in Linux commands and what are they prefixed with?
+12. What role do arguments play in Linux commands and what do they provide to a command?
+13. Describe the purpose of the "ping" command.
+14. What does the "-c 5" option signify in the "ping -c 5 8.8.8.8" command?
+15. What is the significance of the "8.8.8.8" argument in the same command?
+16. How would you summarize the overall function of the command "ping -c 5 8.8.8.8"?
 
 ## Introduction to the CLI and Basic Linux Commands
 
 1. What is a system command in Linux and what does it allow you to do?
-1. Explain the purpose of the "whoami" command.
-1. How does the "uname" command provide system information?
-1. Name two methods to learn about the operation of commands in Linux.
-1. What is the difference between using "--help" and "man [binary]" to get information about a command?
-1. How can you navigate through the file system using the command line?
-1. What does the "cd" command stand for and what are some of its variations?
-1. How do you print the current directory using a command?
-1. Explain the purpose of the "ls" command.
-1. Describe the options "-a" and "-R" used with the "ls" command.
-1. How is the "ls -l" command different from the basic "ls" command?
-1. Which commands are used to create new files and folders in Linux?
-1. How can you create multiple nested folders with a single command?
-1. What is the purpose of the "-p" flag in the "mkdir" command?
-1. What is the purpose of the "rm" command in Linux?
-1. How can you delete a folder using the "rm" command?
-1. Explain the difference between "rm -r [folder]" and "rm -rf [folder]".
-1. How does the "mv" command function in Linux?
-1. Describe the structure of the "mv" and "cp" commands.
-1. What happens if you don't specify a destination file name when using the "cp" or "mv" command?
+2. Explain the purpose of the "whoami" command.
+3. How does the "uname" command provide system information?
+4. Name two methods to learn about the operation of commands in Linux.
+5. What is the difference between using "--help" and "man [binary]" to get information about a command?
+6. How can you navigate through the file system using the command line?
+7. What does the "cd" command stand for and what are some of its variations?
+8. How do you print the current directory using a command?
+9. Explain the purpose of the "ls" command.
+10. Describe the options "-a" and "-R" used with the "ls" command.
+11. How is the "ls -l" command different from the basic "ls" command?
+12. Which commands are used to create new files and folders in Linux?
+13. How can you create multiple nested folders with a single command?
+14. What is the purpose of the "-p" flag in the "mkdir" command?
+15. What is the purpose of the "rm" command in Linux?
+16. How can you delete a folder using the "rm" command?
+17. Explain the difference between "rm -r [folder]" and "rm -rf [folder]".
+18. How does the "mv" command function in Linux?
+19. Describe the structure of the "mv" and "cp" commands.
+20. What happens if you don't specify a destination file name when using the "cp" or "mv" command?
