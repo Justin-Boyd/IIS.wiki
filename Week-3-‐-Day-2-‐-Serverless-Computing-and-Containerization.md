@@ -281,135 +281,205 @@ Automated processes typically require more staff-hours than manual ones.
 
 # Containerization
 
-
+Containers are packages that contain operating system kernels, software, and code required to run applications. Containers can be used to deploy an application with all its dependencies, avoiding the need to set up the application in a new environment. Containers are virtualization solutions that are more efficient than VMs, since they make use of the host's kernel and there is no need to install a complete OS.
 
 ## Containers vs Virtual Machines
 
+Containers
+* Runs on the host operating system.
+* Based on virtualization technologies.
+* Fast initialization of instances.
+* Cannot be fully isolated from the host OS.
+* Low storage and resource requirements.
 
+Virtual Machines
+* Runs as a separate guest operating system.
+* Based on virtualization technologies.
+* Slow initialization of instances.
+* Can be fully isolated from the host OS.
+* High storage and resource requirements.
 
 ## Containerization History
 
+* 2006 - Google announced a new container technology called cgroups (control groups) that can be used to isolate processes.
+* 2008 - cgroups was used to create isolated Linux environments in the Linux Containers (LXC) project.
+* 2013 - Docker was created as an open-source project used to create and manage application containers.
 
+To date, Docker is one of the most popular tools that leverage container technology. The terms "Docker" and "container" are often used interchangeably.
 
 ## Container Management
 
-
+Containers are typically managed by a container engine which is a software that runs on the main OS. Each container is isolated from the others and is packed with the services and libraries it requires. Unlike virtual machines, containers do not run as a completely separate OS, but instead use the host's OS kernel.
 
 ## Container Limitations
 
-
+Containers use the host's OS kernel to run the application, which limits some containers to the host's capabilities i.e., (Windows containers cannot run on Linux). Also, by default, containers do not save changes, meaning that if they are not implemented correctly, all actions on the container will be lost once it shuts down.
 
 ## Containers in the Cloud
 
-
+Containers are available in all popular cloud service providers (CSPs) and are mostly scalable, allowing companies to quickly and easily deploy additional containers. Each CSP provides its own container service which might be slightly more optimized for its infrastructure, but in terms of configuration, most of the solutions are the same.
 
 ## ECS
 
-
+AWS' container management service is called Elastic Container Service (ECS). ECS can deploy and manage containers that are described using a "task definition". Each task definition specified the configuration of one or more Docker containers. When running container instances in the cloud, users must set up a virtual environment for the containers called a cluster.
 
 ## Fargate
 
-
+To make container management easier, AWS removed the client's responsibility to set up the virtual environment by enabling users to define the required resources and work with the AWS Fargate service. Without Fargate's management, users would have to set up a virtual machine using EC2 and then run containers on it.
 
 ## Container Setup Using Fargate
 
-
+Running a container has three prerequisites: Creating a task definition, a Fargate cluster that will hold the container, and creating a service to initialize the container. The process should be as follows:
+1. Create and configure a task definition.
+2. Create and configure a new Fargate cluster.
+3. Create and configure a new service.
+4. Create and configure a security group.
+5. Review the deployed container.
 
 ## Accessing ECS
 
-
+* Start by navigating to the ECS management panel.
+* Open the search bar, type ECS, and choose the "Elastic Container Service" option.
 
 ![Accessing ECS](https://github.com/Justin-Boyd/IIS/blob/main/Images/Weeks/Week3/Accessing%20ECS.png)
 
 ## Step 1: Creating the Container
 
-
+AWS provides a variety of containers with pre-defined resources and Docker images.
+* To create a new container, select the "Create new task definition" option to access the configuration wizard.
+* In our case, we will continue with the default configuration and use an Nginx container.
 
 ![Step 1: Creating the Container](https://github.com/Justin-Boyd/IIS/blob/main/Images/Weeks/Week3/Creating%20the%20Container.png)
 
 ## Editing the Container
 
-
+When setting up the task definition, you can adjust the container configuration, including:
+* Name: Defines the name of the container.
+* Image: Defines the Docker image to be used.
+* Memory Limits: Defines the maximum RAM consumption.
+* CPU: Defines the virtual CPUs to allocate.
+* Port Mapping: Defines the ports to expose.
 
 ![Editing the Container]( https://github.com/Justin-Boyd/IIS/blob/main/Images/Weeks/Week3/Editing%20the%20Container.png)
 
 ## Step 2: Creating the Cluster
 
+After defining the container, you can configure the virtual environment by switching to the "Clusters" menu and selecting the "Create cluster" option.
 
+Note: AWS supports creating clusters of managed infrastructure; for serverless commuting, you should proceed with Fargate.
 
 ![Step 2: Creating the Cluster](https://github.com/Justin-Boyd/IIS/blob/main/Images/Weeks/Week3/Creating%20the%20Cluster.png)
 
 ## Editing the Cluster
 
-
+* Since Fargate takes care of most of the configuration, only a cluster name is required.
+* If you wish to monitor how Fargate manages the resources, you can turn on monitoring at an additional cost.
 
 ![Editing the Cluster](https://github.com/Justin-Boyd/IIS/blob/main/Images/Weeks/Week3/Editing%20the%20Cluster.png)
 
 ## Step 3: Creating the Service
 
-
+* Once a cluster is created, you can configure the service to manage the container's number of simultaneous instances.
+* A single instance is used by default, but this number can be changed if needed.
+* The service configuration also defines the networking setup, load balancing, and scaling.
 
 ![Step 3: Creating the Service](https://github.com/Justin-Boyd/IIS/blob/main/Images/Weeks/Week3/Creating%20the%20Service.png)
 
 ## Editing the Service
 
-
+For the service setup, you need to configure the following:
+* Service family: Determines task definition family to use.
+* Service name: Defines the name of the service.
+* Number of desired tasks: Determines the number of simultaneous instances.
 
 ![Editing the Service](https://github.com/Justin-Boyd/IIS/blob/main/Images/Weeks/Week3/Editing%20the%20Service.png)
 
 ## Step 4: Configuring the Security Group
 
+The last step is to set up the security group that defines the networking rules.
+* The VPC and subnets relevant will be automatically associated.
+* To create a rule, specify the protocol, ports, and relevant traffic source.
 
+After reviewing and confirming the configuration, click "Create" at the bottom of the page to launch the new service.
 
 ![Step 4: Configuring the Security Group](https://github.com/Justin-Boyd/IIS/blob/main/Images/Weeks/Week3/Configuring%20the%20Security%20Group.png)
 
 ## Container Initialization
 
+* After the creation of the service, it will be initialized automatically. Fargate allocates the infrastructure and deploys the container.
+* During the initialization, you can click "View in Cloud Formation" to see the deployment process.
 
+Note: To review the service, return to ECS > Clusters and look under Services.
 
 ![Container Initialization](https://github.com/Justin-Boyd/IIS/blob/main/Images/Weeks/Week3/Container%20Initialization.png)
 
 ## Accessing the Container
 
-
+* After reaching the service page, switch to the tasks tab and ensure the last status is set to "Running" before moving on.
+* While containers take much less time to boot than virtual machines, they still require some time to load.
 
 ![Accessing the Container](https://github.com/Justin-Boyd/IIS/blob/main/Images/Weeks/Week3/Accessing%20the%20Container.png)
 
 ## Identifying the Network Interface
 
+* Once the container starts, a network and a public IP address will be allocated.
+* To access this information, click the task ID to enter its settings and go to "Networking."
+* On the right, you should note the public 1Pv4 address of the interface.
 
+Accessing the container by opening a new tab in the browser and navigating to the public 1Pv4 address will show the Nginx home page.
 
 ![Identifying the Network Interface](https://github.com/Justin-Boyd/IIS/blob/main/Images/Weeks/Week3/Identifying%20the%20Network%20Interface.png)
 
 ## Consider the Real World Scenario
 
-
+* How might containerization complement rapid growth and adaptability as opposed to virtual machines?
+* What are the differences between the serverless offerings of S3 and Fargate?
 
 ## Knowledge Check
 
-a
+What is the main difference between containers and virtual machines in terms of operating systems?
+
+A. Containers run as a separate guest operating system.
+
+B. Containers run on the host's OS kernel.
+
+C. Virtual machines use the host OS kernel.
+
+D. Virtual machines do not require an OS.
 
 <details><summary>Answer</summary>
   <pre>
-  l
+  B
   </pre>
 </details>
 
-a
+AWS' container management service is known as ______.
+
+A. Fargate
+
+B. Docker
+
+C. Elastic Container Service
+
+D. LXC
 
 <details><summary>Answer</summary>
   <pre>
-  l
+  C
   </pre>
 </details>
 
-a
+By default, containers do not save changes, meaning that actions on the container will be lost once it shuts down.
 
 <details><summary>Answer</summary>
   <pre>
-  l
+  True
   </pre>
 </details>
 
 ## Summary
 
+* Containers are efficient packages containing OS kernels, software, and application code, enabling seamless deployment in diverse environments.
+* Containers and VMs differ fundamentally; containers run on the host's OS and are more resource-efficient, while VMs run as distinct guest Oss.
+* Cloud service providers, including AWS, offer container services. AWS's Elastic Container Service (ECS) is a popular option.
+* The serverless container setup involves a sequence: Creating and configuring a container, setting up a cluster, and defining a service to initiate the container task.
